@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan White Box Testing - WhiteBoxApp</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="guide-styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📚 Panduan White Box Testing</h1>
+            <p>Konsep dan Cara Memulai Pengujian White Box untuk Website & Game</p>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link">← Kembali ke Testing Tool</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container guide-container">
+        <!-- Introduction Section -->
+        <section class="guide-section intro-section">
+            <h2>🎯 Apa itu White Box Testing?</h2>
+            <div class="content-box">
+                <p class="lead">White Box Testing adalah metode pengujian perangkat lunak yang memeriksa struktur internal, 
+                desain, dan implementasi kode program. Berbeda dengan Black Box Testing yang hanya menguji fungsionalitas 
+                dari luar, White Box Testing memerlukan pengetahuan mendalam tentang kode sumber.</p>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card white-box">
+                        <h3>White Box Testing</h3>
+                        <ul>
+                            <li>✓ Melihat kode internal</li>
+                            <li>✓ Menguji logika program</li>
+                            <li>✓ Mengukur code coverage</li>
+                            <li>✓ Menemukan bug tersembunyi</li>
+                            <li>✓ Optimasi kode</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-card black-box">
+                        <h3>Black Box Testing</h3>
+                        <ul>
+                            <li>✓ Tidak melihat kode</li>
+                            <li>✓ Menguji fungsionalitas</li>
+                            <li>✓ Input/Output testing</li>
+                            <li>✓ User perspective</li>
+                            <li>✓ Requirement validation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Konsep Dasar Section -->
+        <section class="guide-section">
+            <h2>📖 Konsep Dasar White Box Testing</h2>
+            
+            <div class="concept-card">
+                <div class="concept-header">
+                    <span class="concept-number">1</span>
+                    <h3>Statement Coverage</h3>
+                </div>
+                <div class="concept-content">
+                    <p><strong>Definisi:</strong> Mengukur persentase statement/pernyataan dalam kode yang dieksekusi minimal satu kali.</p>
+                    <div class="formula-display">
+                        Statement Coverage = (Executed Statements / Total Statements) × 100%
+                    </div>
+                    <p><strong>Contoh:</strong></p>
+                    <pre><code>function checkAge(age) {
+    if (age >= 18) {        // Statement 1
+        return "Dewasa";    // Statement 2
+    }
+    return "Anak-anak";     // Statement 3
+}</code></pre>
+                    <p>Untuk 100% statement coverage, perlu test case yang mengeksekusi semua 3 statement.</p>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-header">
+                    <span class="concept-number">2</span>
+                    <h3>Branch Coverage</h3>
+                </div>
+                <div class="concept-content">
+                    <p><strong>Definisi:</strong> Mengukur persentase percabangan (if/else, switch) yang dieksekusi.</p>
+                    <div class="formula-display">
+                        Branch Coverage = (Executed Branches / Total Branches) × 100%
+                    </div>
+                    <p><strong>Contoh:</strong></p>
+                    <pre><code>function validateScore(score) {
+    if (score >= 80) {           // Branch 1: True
+        return "Lulus";
+    } else {                     // Branch 2: False
+        return "Tidak Lulus";
+    }
+}</code></pre>
+                    <p>Perlu 2 test case: satu untuk score ≥ 80, satu untuk score < 80.</p>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-header">
+                    <span class="concept-number">3</span>
+                    <h3>Path Coverage</h3>
+                </div>
+                <div class="concept-content">
+                    <p><strong>Definisi:</strong> Mengukur semua kemungkinan jalur eksekusi dalam program.</p>
+                    <div class="formula-display">
+                        Path Coverage = (Executed Paths / Total Paths) × 100%
+                    </div>
+                    <p><strong>Contoh:</strong></p>
+                    <pre><code>function processOrder(hasStock, isPaid) {
+    if (hasStock) {              // Path 1, 2
+        if (isPaid) {            // Path 1
+            return "Process";
+        }
+        return "Wait Payment";   // Path 2
+    }
+    return "Out of Stock";       // Path 3
+}</code></pre>
+                    <p>Total 3 jalur independen yang harus diuji.</p>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-header">
+                    <span class="concept-number">4</span>
+                    <h3>Cyclomatic Complexity</h3>
+                </div>
+                <div class="concept-content">
+                    <p><strong>Definisi:</strong> Metrik untuk mengukur kompleksitas program berdasarkan jumlah jalur independen.</p>
+                    <div class="formula-display">
+                        V(G) = E - N + 2P<br>
+                        atau<br>
+                        V(G) = D + 1
+                    </div>
+                    <p><strong>Dimana:</strong></p>
+                    <ul>
+                        <li>E = Jumlah edges (garis)</li>
+                        <li>N = Jumlah nodes (titik)</li>
+                        <li>P = Komponen terhubung (biasanya 1)</li>
+                        <li>D = Decision points (if, while, for, case)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Langkah Sistematis White Box Testing -->
+        <section class="guide-section">
+            <h2>📋 Langkah Sistematis White Box Testing Website</h2>
+            <p class="lead">Ikuti 9 langkah berikut untuk melakukan White Box Testing yang efektif pada website Anda:</p>
+            
+            <div class="systematic-steps">
+                <div class="systematic-step" data-step="1">
+                    <div class="step-header-sys">
+                        <span class="step-num-sys">1</span>
+                        <h3>Pahami Struktur Kode Website</h3>
+                    </div>
+                    <div class="step-body-sys">
+                        <p><strong>Tujuan:</strong> Memahami arsitektur dan organisasi kode website</p>
+                        <div class="step-actions">
+                            <h4>Yang Harus Dilakukan:</h4>
+                            <ul>
+                                <li>Identifikasi semua file JavaScript/TypeScript</li>
+                                <li>Mapping struktur folder (components, services, utils)</li>
+                                <li>Dokumentasikan dependencies antar modul</li>
+                                <li>Identifikasi entry points aplikasi</li>
+                            </ul>
+                        </div>
+                        <div class="step-example">
+                            <h4>Contoh Struktur:</h4>
+                            <pre><code>website/
+├── src/
+│   ├── components/
+│   │   ├── Login.js
+│   │   ├── Dashboard.js
+│   │   └── UserProfile.js
+│   ├── services/
+│   │   ├── authService.js
+│   │   └── apiService.js
+│   └── utils/
+│       ├── validation.js
+│       └── helpers.js
+└── tests/</code></pre>
+                        </div>
+                        <div class="step-output">
+                            <strong>Output:</strong> Diagram struktur kode dan dependency graph
+                        </div>
+                    </div>
+                </div>
+
+                <div class="systematic-step" data-step="2">
+                    <div class="step-header-sys">
+                        <span class="step-num-sys">2</span>
+                        <h3>Pilih Modul yang Akan Diuji</h3>
+                    </div>
+                    <div class="step-body-sys">
+                        <p><strong>Tujuan:</strong> Menentukan prioritas modul untuk testing</p>
+                        <div class="step-actions">
+                            <h4>Kriteria Pemilihan:</h4>
+                            <ul>
+                                <li>Modul dengan logika bisnis kompleks</li>
+                                <li>Fungsi yang sering digunakan (critical path)</li>
+                                <li>Modul dengan banyak percabangan</li>
+                                <li>Fungsi yang menangani data sensitif</li>
+                            </ul>
+                        </div>
+                        <div class="priority-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Modul</th>
+                                        <th>Prioritas</th>
+                                        <th>Alasan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="high-priority">
+                                        <td>authService.js</td>
+                                        <td>High</td>
+                                        <td>Security critical</td>
+                                    </tr>
+                                    <tr class="high-priority">
+                                        <td>validation.js</td>
+                                        <td>High</td>
+                                        <td>Input validation</td>
+                                    </tr>
+                                    <tr class="medium-priority">
+                                        <td>apiService.js</td>
+                                        <td>Medium</td>
+                                        <td>Data handling</td>
+                                    </tr>
+                                    <tr class="low-priority">
+                                        <td>helpers.js</td>
+                                        <td>Low</td>
+                                        <td>Utility functions</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="step-output">
+                            <strong>Output:</strong> Daftar modul prioritas untuk testing
+                        </div>
+                    </div>
+                </div>
+
+                <div class="systematic-step" data-step="3">
+                    <div class="step-header-sys">
+                        <span class="step-num-sys">3</span>
+                        <h3>Analisis Alur Logika (Flowchart/CFG)</h3>
+                    </div>
+                    <div class="step-body-sys">
+                        <p><strong>Tujuan:</strong> Visualisasi alur eksekusi program</p>
+                        <div class="step-actions">
+                            <h4>Cara Membuat CFG:</h4>
+                            <ul>
+                                <li>Identifikasi start dan end point</li>
+                                <li>Tandai setiap decision point (if, while, for)</li>
+                                <li>Gambar nodes untuk setiap statement</li>
+                                <li>Hubungkan dengan edges (panah)</li>
+                            </ul>
+                        </div>
+                        <div class="cfg-example">
+                            <h4>Contoh Fungsi Login:</h4>
+                            <pre><code>function login(username, password) {
+    if (!username || !password) {
+        return { error: "Field required" };
+    }
+    
+    if (!validateEmail(username)) {
+        return { error: "Invalid email" };
+    }
+    
+    const user = findUser(username);
+    
+    if (!user) {
+        return { error: "User not found" };
+    }
+    
+    if (user.password !== hashPassword(password)) {
+        return { error: "Wrong password" };
+    }
+    
+    return { success: true, token: generateToken(user) };
+}</code></pre>
+                            <div class="cfg-visual">
+                                <p><strong>Control Flow Graph:</strong></p>
+                                <div class="cfg-diagram-text">
+                                    <pre>
+    [Start]
+       ↓
+    [Check empty fields] ──→ [Return error] → [End]
+       ↓
+    [Validate email] ──→ [Return error] → [End]
+       ↓
+    [Find user] ──→ [User not found?] ──→ [Return error] → [End]
+       ↓
+    [Check password] ──→ [Wrong password?] ──→ [Return error] → [End]
+       ↓
+    [Generate token]
+       ↓
+    [Return success]
+       ↓
+    [End]
+                                    </pre>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-output">
+                            <strong>Output:</strong> Control Flow Graph (CFG) untuk setiap fungsi
+                        </div>
+                    </div>
+                </div>
+
+                <div class="systematic-step" data-step="4">
+                    <div class="step-header-sys">
+                        <span class="step-num-sys">4</span>
+                        <h3>Hitung Cyclomatic Complexity</h3>
+                    </div>
+                    <div class="step-body-sys">
+                        <p><strong>Tujuan:</strong> Mengukur kompleksitas dan menentukan jumlah test case</p>
+                        <div class="step-actions">
+                            <h4>Cara Menghitung:</h4>
+                            <div class="calculation-box">
+                                <p><strong>Metode 1: Hitung Decision Points</strong></p>
+                                <div class="formula">V(G) = D + 1</div>
+                                <p>D = Jumlah if, while, for, case, &&, ||</p>
+                            </div>
+                            <div class="calculation-box">
+                                <p><strong>Metode 2: Graph Formula</strong></p>
+                                <div class="formula">V(G) = E - N + 2P</div>
+                                <p>E = Edges, N = Nodes, P = Connected Components</p>
+                            </div>
+                        </div>
+                        <div class="calculation-example">
+                            <h4>Contoh Perhitungan (Fungsi Login):</h4>
+                            <pre><code>Decision Points:
+1. if (!username || !password)     → 1 decision
+2. if (!validateEmail(username))   → 1 decision
+3. if (!user)                      → 1 decision
+4. if (user.password !== hash)     → 1 decision
+
+Total D = 4
+V(G) = D + 1 = 4 + 1 = 5
+
+<strong>Cyclomatic Complexity = 5</strong>
+Risk Level: Low (1-10)
+Minimum Test Cases Required: 5</code></pre>
+                        </div>
+                        <div class="step-output">
+                            <strong>Output:</strong> Nilai V(G), Risk Level, Jumlah test case minimum
+                        </div>
+                    </div>
+                </div>
+
+                <div class="systematic-step" data-step="5">
+                    <div class="step-header-sys">
+                        <span class="step-num-sys">5</span>
+                        <h3>Tentukan Jalur Pengujian (Basis Path)</h3>
+                    </div>
+                    <div class="step-body-sys">
+                        <p><strong>Tujuan:</strong> Identifikasi semua jalur independen untuk testing</p>
+                        <div class="step-actions">
+                            <h4>Cara Menentukan Basis Path:</h4>
+                            <ul>
+                                <li>Jumlah basis path = Cyclomatic Complexity</li>
+                                <li>Setiap path harus unik dan independen</li>
+                                <li>Cover semua edges minimal sekali</li>
+                            </ul>
+                        </div>
+                        <div class="basis-path-example">
+                            <h4>Basis Path untuk Fungsi Login (V(G) = 5):</h4>
+                            <table class="path-table">
+                                <thead>
+                                    <tr>
+                                        <th>Path</th>
+                                        <th>Kondisi</th>
+                                        <th>Jalur</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Path 1</td>
+                                        <td>Empty fields</td>
+                                        <td>Start → Check empty → Return error → End</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Path 2</td>
+                                        <td>Invalid email</td>
+                                        <td>Start → Check empty → Validate email → Return error → End</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Path 3</td>
+                                        <td>User not found</td>
+                                        <td>Start → ... → Find user → Not found → Return error → End</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Path 4</td>
+                                        <td>Wrong password</td>
+                                        <td>Start → ... → Check password → Wrong → Return error → End</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Path 5</td>
+                                        <td>Success login</td>
+                                        <td>Start → ... → Generate token → Return success → End</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="step-output">
+                            <strong>Output:</strong> Daftar basis path yang harus diuji
+                        </div>
+                    </div>
+                </div>
+
+                <div class="systematic-step" data-step="6">
+                    <div class="step-header-sys">
+                        <span class="step-num-sys">6</span>
+                        <h3>Susun Test Case</h3>
+                    </div>
+                    <div class="step-body-sys">
+                        <p><strong>Tujuan:</strong> Membuat test case untuk setiap basis path</p>
+                        <div class="step-actions">
+                            <h4>Format Test Case:</h4>
+                            <ul>
+                                <li>ID Test Case</li>
+                                <li>Deskripsi</li>
+                                <li>Input Data</li>
+                                <li>Expected Output</li>
+                                <li>Path yang dicakup</li>
+                            </ul>
+                        </div>
+                        <div class="testcase-example">
+                            <h4>Contoh Test Case:</h4>
+                            <table class="testcase-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Input</th>
+                                        <th>Expected Output</th>
+                                        <th>Path</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TC-001</td>
+                                        <td>username: "", password: ""</td>
+                                        <td>error: "Field required"</td>
+                                        <td>Path 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TC-002</td>
+                                        <td>username: "invalid", password: "123"</td>
+                                        <td>error: "Invalid email"</td>
+                                        <td>Path 2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TC-003</td>
+                                        <td>username: "notexist@mail.com", password: "123"</td>
+                                        <td>error: "User not found"</td>
+                                        <td>Path 3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TC-004</td>
+                                        <td>username: "user@mail.com", password: "wrong"</td>
+                                        <td>error: "Wrong password"</td>
+                                        <td>Path 4</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TC-005</td>
+                                        <td>username: "user@mail.com", password: "correct"</td>
+                                        <td>success: true, token: "..."</td>
+                                        <td>Path 5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="code-implementation">
+                            <h4>Implementasi Test (Jest):</h4>
+                            <pre><code>describe('Login Function', () => {
+    test('TC-001: Empty fields', () => {
+        const result = login('', '');
+        expect(result.error).toBe('Field required');
+    });
+    
+    test('TC-002: Invalid email', () => {
+        const result = login('invalid', '123');
+        expect(result.error).toBe('Invalid email');
+    });
+    
+    test('TC-003: User not found', () => {
+        const result = login('notexist@mail.com', '123');
+        expect(result.error).toBe('User not found');
+    });
+    
+    test('TC-004: Wrong password', () => {
+        const result = login('user@mail.com', 'wrong');
+        expect(result.error).toBe('Wrong password');
+    });
+    
+    test('TC-005: Success login', () => {
+        const result = login('user@mail.com', 'correct');
+        expect(result.success).toBe(true);
+        expect(result.token).toBeDefined();
+    });
+});</code></pre>
+                        </div>
+                        <div class="step-output">
+                            <strong>Output:</strong> Test suite lengkap dengan implementasi kode
+                        </div>
+                    </div>
+                </div>
+
+                <div class="systematic-step" data-step="7">
+                    <div class="step-header-sys">
+                        <span class="step-num-sys">7</span>
+                        <h3>Lakukan Eksekusi Pengujian</h3>
+                    </div>
+                    <div class="step-body-sys">
+                        <p><strong>Tujuan:</strong> Menjalankan test dan mengidentifikasi bug</p>
+                        
+                        <!-- Metode Manual -->
+                        <div class="testing-method">
+                            <h4>🖐️ Metode Manual</h4>
+                            <p>Pengujian dilakukan secara langsung tanpa automation tools</p>
+                            
+                            <div class="manual-method">
+                                <h5>1. Menjalankan Langsung dari Browser</h5>
+                                <div class="method-content">
+                                    <p>Buka aplikasi di browser dan test setiap fitur secara manual:</p>
+                                    <ul>
+                                        <li>Buka halaman login</li>
+                                        <li>Input berbagai kombinasi data</li>
+                                        <li>Amati response dan behavior</li>
+                                        <li>Catat hasil setiap test case</li>
+                                    </ul>
+                                    <div class="example-box">
+                                        <strong>Contoh:</strong> Test login dengan username kosong
+                                        <pre><code>1. Buka http://localhost:3000/login
+2. Kosongkan field username
+3. Isi password: "test123"
+4. Klik tombol "Login"
+5. Hasil: Error "Username required" ✓</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="manual-method">
+                                <h5>2. Menggunakan Console DevTools</h5>
+                                <div class="method-content">
+                                    <p>Gunakan browser DevTools untuk debugging dan testing:</p>
+                                    <div class="devtools-steps">
+                                        <div class="devtools-step">
+                                            <strong>Step 1:</strong> Buka DevTools (F12 atau Ctrl+Shift+I)
+                                        </div>
+                                        <div class="devtools-step">
+                                            <strong>Step 2:</strong> Pilih tab "Console"
+                                        </div>
+                                        <div class="devtools-step">
+                                            <strong>Step 3:</strong> Test fungsi langsung di console
+                                        </div>
+                                    </div>
+                                    <div class="code-example">
+                                        <pre><code>// Test di Console
+> login('user@mail.com', 'password123')
+← {success: true, token: "eyJhbGc..."}
+
+> login('', 'password123')
+← {error: "Username required"}
+
+> login('user@mail.com', '')
+← {error: "Password required"}
+
+> login('invalid@mail.com', 'wrong')
+← {error: "Invalid credentials"}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="manual-method">
+                                <h5>3. Menguji Variabel dan Logika lewat Debugging</h5>
+                                <div class="method-content">
+                                    <p>Gunakan breakpoints untuk memeriksa alur eksekusi:</p>
+                                    <div class="debugging-guide">
+                                        <div class="debug-item">
+                                            <span class="debug-icon">🔴</span>
+                                            <div>
+                                                <strong>Set Breakpoint</strong>
+                                                <p>Klik nomor baris di DevTools Sources tab</p>
+                                            </div>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span class="debug-icon">▶️</span>
+                                            <div>
+                                                <strong>Step Through Code</strong>
+                                                <p>Gunakan F10 (step over) atau F11 (step into)</p>
+                                            </div>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span class="debug-icon">👁️</span>
+                                            <div>
+                                                <strong>Watch Variables</strong>
+                                                <p>Monitor nilai variabel saat eksekusi</p>
+                                            </div>
+                                        </div>
+                                        <div class="debug-item">
+                                            <span class="debug-icon">📊</span>
+                                            <div>
+                                                <strong>Call Stack</strong>
+                                                <p>Lihat urutan pemanggilan fungsi</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="example-box">
+                                        <strong>Contoh Debugging:</strong>
+                                        <pre><code>function login(username, password) {
+    debugger; // Breakpoint otomatis
+    
+    if (!username || !password) {
+        // Cek nilai username dan password di Watch
+        return { error: "Field required" };
+    }
+    
+    const user = findUser(username);
+    // Inspect nilai user di Scope
+    
+    if (!user) {
+        return { error: "User not found" };
+    }
+    
+    // Continue debugging...
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Metode Otomatis -->
+                        <div class="testing-method">
+                            <h4>🤖 Metode Otomatis</h4>
+                            <p>Pengujian menggunakan automation tools dan frameworks</p>
+                            
+                            <div class="auto-method">
+                                <h5>1. Jest (JavaScript)</h5>
+                                <div class="method-content">
+                                    <p>Framework testing populer untuk JavaScript/TypeScript</p>
+                                    <div class="tool-setup">
+                                        <strong>Setup:</strong>
+                                        <pre><code># Install Jest
+npm install --save-dev jest
+
+# package.json
+{
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  }
+}</code></pre>
+                                    </div>
+                                    <div class="tool-example">
+                                        <strong>Contoh Test:</strong>
+                                        <pre><code>// login.test.js
+const { login } = require('./auth');
+
+describe('Login Function', () => {
+    test('should success with valid credentials', () => {
+        const result = login('user@mail.com', 'password123');
+        expect(result.success).toBe(true);
+        expect(result.token).toBeDefined();
+    });
+    
+    test('should fail with empty username', () => {
+        const result = login('', 'password123');
+        expect(result.error).toBe('Username required');
+    });
+    
+    test('should fail with empty password', () => {
+        const result = login('user@mail.com', '');
+        expect(result.error).toBe('Password required');
+    });
+});</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="auto-method">
+                                <h5>2. PHPUnit (PHP)</h5>
+                                <div class="method-content">
+                                    <p>Testing framework untuk aplikasi PHP</p>
+                                    <div class="tool-setup">
+                                        <strong>Setup:</strong>
+                                        <pre><code># Install PHPUnit
+composer require --dev phpunit/phpunit
+
+# Run tests
+./vendor/bin/phpunit tests/</code></pre>
+                                    </div>
+                                    <div class="tool-example">
+                                        <strong>Contoh Test:</strong>
+                                        <pre><code>// LoginTest.php
+use PHPUnit\Framework\TestCase;
+
+class LoginTest extends TestCase {
+    public function testSuccessLogin() {
+        $auth = new AuthService();
+        $result = $auth->login('user@mail.com', 'password123');
+        
+        $this->assertTrue($result['success']);
+        $this->assertNotEmpty($result['token']);
+    }
+    
+    public function testEmptyUsername() {
+        $auth = new AuthService();
+        $result = $auth->login('', 'password123');
+        
+        $this->assertFalse($result['success']);
+        $this->assertEquals('Username required', $result['error']);
+    }
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="auto-method">
+                                <h5>3. PyTest (Python Django/Flask)</h5>
+                                <div class="method-content">
+                                    <p>Testing framework untuk aplikasi Python</p>
+                                    <div class="tool-setup">
+                                        <strong>Setup:</strong>
+                                        <pre><code># Install pytest
+pip install pytest pytest-django
+
+# Run tests
+pytest tests/</code></pre>
+                                    </div>
+                                    <div class="tool-example">
+                                        <strong>Contoh Test:</strong>
+                                        <pre><code># test_login.py
+import pytest
+from auth.services import AuthService
+
+def test_success_login():
+    auth = AuthService()
+    result = auth.login('user@mail.com', 'password123')
+    
+    assert result['success'] == True
+    assert 'token' in result
+
+def test_empty_username():
+    auth = AuthService()
+    result = auth.login('', 'password123')
+    
+    assert result['success'] == False
+    assert result['error'] == 'Username required'</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="auto-method">
+                                <h5>4. Postman untuk API</h5>
+                                <div class="method-content">
+                                    <p>Testing REST API endpoints</p>
+                                    <div class="tool-example">
+                                        <strong>Contoh Test Collection:</strong>
+                                        <pre><code>// Postman Test Script
+pm.test("Login Success", function () {
+    pm.response.to.have.status(200);
+    
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.success).to.be.true;
+    pm.expect(jsonData.token).to.exist;
+});
+
+pm.test("Empty Username", function () {
+    pm.response.to.have.status(400);
+    
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.error).to.eql("Username required");
+});</code></pre>
+                                    </div>
+                                    <div class="api-requests">
+                                        <strong>Request Examples:</strong>
+                                        <div class="api-request">
+                                            <span class="method-badge post">POST</span>
+                                            <code>/api/login</code>
+                                            <pre>{ "username": "user@mail.com", "password": "password123" }</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="auto-method">
+                                <h5>5. Cypress / Selenium untuk UI</h5>
+                                <div class="method-content">
+                                    <p>End-to-end testing untuk alur logika dalam UI</p>
+                                    <div class="tool-setup">
+                                        <strong>Setup Cypress:</strong>
+                                        <pre><code># Install Cypress
+npm install --save-dev cypress
+
+# Open Cypress
+npx cypress open</code></pre>
+                                    </div>
+                                    <div class="tool-example">
+                                        <strong>Contoh Test Cypress:</strong>
+                                        <pre><code>// cypress/e2e/login.cy.js
+describe('Login Flow', () => {
+    beforeEach(() => {
+        cy.visit('http://localhost:3000/login');
+    });
+    
+    it('should login successfully', () => {
+        cy.get('#username').type('user@mail.com');
+        cy.get('#password').type('password123');
+        cy.get('button[type="submit"]').click();
+        
+        cy.url().should('include', '/dashboard');
+        cy.contains('Welcome').should('be.visible');
+    });
+    
+    it('should show error with empty username', () => {
+        cy.get('#password').type('password123');
+        cy.get('button[type="submit"]').click();
+        
+        cy.contains('Username required').should('be.visible');
+    });
+    
+    it('should show error with wrong password', () => {
+        cy.get('#username').type('user@mail.com');
+        cy.get('#password').type('wrongpassword');
+        cy.get('button[type="submit"]').click();
+        
+        cy.contains('Invalid credentials').should('be.visible');
+    });
+});</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengujian Jalur Independen -->
+                        <div class="independent-paths-testing">
+                            <h4>🔀 Pengujian Jalur Logika Independen</h4>
+                            <p><strong>Prinsip:</strong> Setiap jalur logika independen harus diuji untuk memastikan semua skenario tercakup.</p>
+                            
+                            <div class="login-paths-example">
+                                <h5>Contoh pada Modul Login:</h5>
+                                <div class="paths-grid">
+                                    <div class="path-case success">
+                                        <div class="path-icon">✅</div>
+                                        <h6>Path 1: Login Sukses</h6>
+                                        <p><strong>Kondisi:</strong> username & password benar</p>
+                                        <p><strong>Expected:</strong> sukses</p>
+                                        <div class="test-data">
+                                            <code>login('user@mail.com', 'password123')</code>
+                                            <span class="result success">→ {success: true, token: "..."}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="path-case error">
+                                        <div class="path-icon">❌</div>
+                                        <h6>Path 2: Password Salah</h6>
+                                        <p><strong>Kondisi:</strong> username benar, password salah</p>
+                                        <p><strong>Expected:</strong> gagal</p>
+                                        <div class="test-data">
+                                            <code>login('user@mail.com', 'wrongpass')</code>
+                                            <span class="result error">→ {error: "Invalid credentials"}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="path-case error">
+                                        <div class="path-icon">❌</div>
+                                        <h6>Path 3: Username Kosong</h6>
+                                        <p><strong>Kondisi:</strong> username kosong</p>
+                                        <p><strong>Expected:</strong> gagal</p>
+                                        <div class="test-data">
+                                            <code>login('', 'password123')</code>
+                                            <span class="result error">→ {error: "Username required"}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="path-case error">
+                                        <div class="path-icon">❌</div>
+                                        <h6>Path 4: Password Kosong</h6>
+                                        <p><strong>Kondisi:</strong> password kosong</p>
+                                        <p><strong>Expected:</strong> gagal</p>
+                                        <div class="test-data">
+                                            <code>login('user@mail.com', '')</code>
+                                            <span class="result error">→ {error: "Password required"}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="path-case blocked">
+                                        <div class="path-icon">🚫</div>
+                                        <h6>Path 5: Akun Diblokir</h6>
+                                        <p><strong>Kondisi:</strong> akun diblokir</p>
+                                        <p><strong>Expected:</strong> gagal</p>
+                                        <div class="test-data">
+                                            <code>login('blocked@mail.com', 'password123')</code>
+                                            <span class="result blocked">→ {error: "Account blocked"}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="path-case exception">
+                                        <div class="path-icon">⚠️</div>
+                                        <h6>Path 6: SQL Error (Exception)</h6>
+                                        <p><strong>Kondisi:</strong> database error</p>
+                                        <p><strong>Expected:</strong> exception handling</p>
+                                        <div class="test-data">
+                                            <code>login('user@mail.com', 'pass') // DB down</code>
+                                            <span class="result exception">→ {error: "Service unavailable"}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="coverage-summary">
+                                    <h6>Coverage Summary:</h6>
+                                    <div class="coverage-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-label">Total Paths:</span>
+                                            <span class="stat-value">6</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Tested Paths:</span>
+                                            <span class="stat-value">6</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-label">Path Coverage:</span>
+                                            <span class="stat-value success">100%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="execution-result">
+                            <h4>Contoh Output Eksekusi:</h4>
+                            <pre><code>PASS  tests/login.test.js
+  Login Function
+    ✓ TC-001: Login sukses (3 ms)
+    ✓ TC-002: Password salah (2 ms)
+    ✓ TC-003: Username kosong (1 ms)
+    ✓ TC-004: Password kosong (1 ms)
+    ✓ TC-005: Akun diblokir (4 ms)
+    ✓ TC-006: SQL error handling (5 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total
+Time:        2.145 s</code></pre>
+                        </div>
+                        
+                        <div class="step-output">
+                            <strong>Output:</strong> Test results (Pass/Fail), error logs, dan coverage report
+                        </div>
+                    </div>
+                </div>
+
+                <div class="systematic-step" data-step="8">
+                    <div class="step-header-sys">
+                        <span class="step-num-sys">8</span>
+                        <h3>Hitung Coverage</h3>
+                    </div>
+                    <div class="step-body-sys">
+                        <p><strong>Tujuan:</strong> Mengukur seberapa banyak kode yang tercakup testing</p>
+                        <div class="step-actions">
+                            <h4>Jenis Coverage:</h4>
+                            <ul>
+                                <li><strong>Statement Coverage:</strong> % statement yang dieksekusi</li>
+                                <li><strong>Branch Coverage:</strong> % branch yang dieksekusi</li>
+                                <li><strong>Function Coverage:</strong> % fungsi yang dipanggil</li>
+                                <li><strong>Line Coverage:</strong> % baris kode yang dieksekusi</li>
+                            </ul>
+                        </div>
+                        <div class="coverage-report">
+                            <h4>Contoh Coverage Report:</h4>
+                            <pre><code>---------------------------|---------|----------|---------|---------|
+File                       | % Stmts | % Branch | % Funcs | % Lines |
+---------------------------|---------|----------|---------|---------|
+All files                  |   92.5  |   87.3   |   95.0  |   92.1  |
+ authService.js            |   95.2  |   90.0   |  100.0  |   95.0  |
+ validation.js             |   88.5  |   82.5   |   90.0  |   88.0  |
+ apiService.js             |   93.8  |   89.0   |   95.0  |   93.5  |
+---------------------------|---------|----------|---------|---------|</code></pre>
+                        </div>
+                        <div class="coverage-analysis">
+                            <h4>Analisis Coverage:</h4>
+                            <div class="coverage-status good">
+                                <strong>✓ Statement Coverage: 92.5%</strong> - Excellent
+                            </div>
+                            <div class="coverage-status good">
+                                <strong>✓ Branch Coverage: 87.3%</strong> - Good
+                            </div>
+                            <div class="coverage-status excellent">
+                                <strong>✓ Function Coverage: 95.0%</strong> - Excellent
+                            </div>
+                        </div>
+                        <div class="step-output">
+                            <strong>Output:</strong> Coverage report dengan persentase detail
+                        </div>
+                    </div>
+                </div>
+
+                <div class="systematic-step" data-step="9">
+                    <div class="step-header-sys">
+                        <span class="step-num-sys">9</span>
+                        <h3>Dokumentasikan Hasil</h3>
+                    </div>
+                    <div class="step-body-sys">
+                        <p><strong>Tujuan:</strong> Membuat laporan lengkap untuk stakeholder</p>
+                        <div class="step-actions">
+                            <h4>Isi Dokumentasi:</h4>
+                            <ul>
+                                <li>Executive Summary</li>
+                                <li>Test Strategy & Methodology</li>
+                                <li>Control Flow Graphs</li>
+                                <li>Cyclomatic Complexity Analysis</li>
+                                <li>Test Case Details</li>
+                                <li>Coverage Report</li>
+                                <li>Bug Report & Issues</li>
+                                <li>Recommendations</li>
+                            </ul>
+                        </div>
+                        <div class="documentation-template">
+                            <h4>Template Laporan:</h4>
+                            <pre><code>WHITE BOX TESTING REPORT
+========================
+
+1. EXECUTIVE SUMMARY
+   - Project: [Nama Website]
+   - Date: [Tanggal Testing]
+   - Modules Tested: [Jumlah Modul]
+   - Test Cases: [Total TC]
+   - Pass Rate: [Persentase]
+   - Coverage: [Persentase]
+
+2. CYCLOMATIC COMPLEXITY
+   - Average Complexity: [Nilai]
+   - Risk Level: [Low/Medium/High]
+   - Modules with High Complexity: [List]
+
+3. TEST RESULTS
+   - Total Test Cases: [Jumlah]
+   - Passed: [Jumlah]
+   - Failed: [Jumlah]
+   - Success Rate: [Persentase]
+
+4. COVERAGE ANALYSIS
+   - Statement Coverage: [%]
+   - Branch Coverage: [%]
+   - Function Coverage: [%]
+
+5. ISSUES FOUND
+   - Critical: [Jumlah]
+   - High: [Jumlah]
+   - Medium: [Jumlah]
+   - Low: [Jumlah]
+
+6. RECOMMENDATIONS
+   - [List rekomendasi]</code></pre>
+                        </div>
+                        <div class="step-output">
+                            <strong>Output:</strong> Laporan lengkap dalam format PDF/HTML
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-summary">
+                <h3>📊 Ringkasan Workflow</h3>
+                <div class="workflow-diagram">
+                    <div class="workflow-item">Pahami Struktur</div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-item">Pilih Modul</div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-item">Buat CFG</div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-item">Hitung V(G)</div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-item">Basis Path</div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-item">Test Case</div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-item">Eksekusi</div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-item">Coverage</div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-item">Dokumentasi</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cara Memulai Website Testing -->
+        <section class="guide-section">
+            <h2>🌐 Cara Memulai White Box Testing untuk Website</h2>
+            
+            <div class="step-by-step">
+                <div class="step-item">
+                    <div class="step-icon">1</div>
+                    <div class="step-content">
+                        <h3>Persiapan Environment</h3>
+                        <ul>
+                            <li>Install Node.js dan npm/yarn</li>
+                            <li>Setup testing framework (Jest, Mocha, Jasmine)</li>
+                            <li>Install code coverage tools (Istanbul, nyc)</li>
+                            <li>Setup linter (ESLint) untuk analisis statis</li>
+                        </ul>
+                        <div class="code-example">
+                            <pre><code># Install dependencies
+npm install --save-dev jest
+npm install --save-dev @testing-library/react
+npm install --save-dev nyc</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">2</div>
+                    <div class="step-content">
+                        <h3>Analisis Struktur Kode</h3>
+                        <ul>
+                            <li>Identifikasi semua file JavaScript/TypeScript</li>
+                            <li>Mapping dependencies antar modul</li>
+                            <li>Identifikasi fungsi-fungsi kritis</li>
+                            <li>Buat diagram control flow</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>💡 Tips:</strong> Fokus pada fungsi dengan logika kompleks seperti validasi form, 
+                            autentikasi, dan business logic.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">3</div>
+                    <div class="step-content">
+                        <h3>Buat Test Cases</h3>
+                        <p>Contoh test case untuk fungsi login:</p>
+                        <div class="code-example">
+                            <pre><code>// login.test.js
+describe('Login Function', () => {
+    test('should return success with valid credentials', () => {
+        const result = login('user@email.com', 'password123');
+        expect(result.success).toBe(true);
+    });
+    
+    test('should return error with invalid email', () => {
+        const result = login('invalid-email', 'password123');
+        expect(result.error).toBe('Invalid email format');
+    });
+    
+    test('should return error with empty password', () => {
+        const result = login('user@email.com', '');
+        expect(result.error).toBe('Password required');
+    });
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">4</div>
+                    <div class="step-content">
+                        <h3>Jalankan Testing & Analisis Coverage</h3>
+                        <div class="code-example">
+                            <pre><code># Run tests with coverage
+npm test -- --coverage
+
+# Generate coverage report
+npx nyc report --reporter=html</code></pre>
+                        </div>
+                        <p>Analisis hasil coverage:</p>
+                        <ul>
+                            <li>Statement coverage minimal 80%</li>
+                            <li>Branch coverage minimal 75%</li>
+                            <li>Function coverage minimal 90%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">5</div>
+                    <div class="step-content">
+                        <h3>Security Testing</h3>
+                        <ul>
+                            <li>Test XSS vulnerability (input sanitization)</li>
+                            <li>Test SQL injection (parameterized queries)</li>
+                            <li>Test CSRF protection</li>
+                            <li>Test authentication & authorization</li>
+                            <li>Test sensitive data exposure</li>
+                        </ul>
+                        <div class="warning-box">
+                            <strong>⚠️ Perhatian:</strong> Selalu test dengan data yang aman dan di environment development.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cara Memulai Game Testing -->
+        <section class="guide-section">
+            <h2>🎮 Cara Memulai White Box Testing untuk Aplikasi Game</h2>
+            
+            <div class="step-by-step">
+                <div class="step-item">
+                    <div class="step-icon">1</div>
+                    <div class="step-content">
+                        <h3>Setup Testing Environment</h3>
+                        <ul>
+                            <li>Install game engine testing tools (Unity Test Framework, Unreal Automation)</li>
+                            <li>Setup profiling tools untuk performance</li>
+                            <li>Install debugging tools</li>
+                        </ul>
+                        <div class="code-example">
+                            <pre><code>// Unity Example
+using UnityEngine.TestTools;
+using NUnit.Framework;
+
+public class GameTests {
+    [Test]
+    public void PlayerHealthTest() {
+        // Test implementation
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">2</div>
+                    <div class="step-content">
+                        <h3>Identifikasi Komponen Game</h3>
+                        <div class="game-components">
+                            <div class="component-box">
+                                <h4>Game Logic</h4>
+                                <ul>
+                                    <li>Player movement</li>
+                                    <li>Collision detection</li>
+                                    <li>Score calculation</li>
+                                    <li>Game state management</li>
+                                </ul>
+                            </div>
+                            <div class="component-box">
+                                <h4>AI & Physics</h4>
+                                <ul>
+                                    <li>Enemy AI behavior</li>
+                                    <li>Pathfinding algorithms</li>
+                                    <li>Physics simulation</li>
+                                    <li>Animation controllers</li>
+                                </ul>
+                            </div>
+                            <div class="component-box">
+                                <h4>Data Management</h4>
+                                <ul>
+                                    <li>Save/Load system</li>
+                                    <li>Inventory management</li>
+                                    <li>Network synchronization</li>
+                                    <li>Resource loading</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">3</div>
+                    <div class="step-content">
+                        <h3>Test Game Logic</h3>
+                        <p>Contoh test untuk game mechanics:</p>
+                        <div class="code-example">
+                            <pre><code>// Test player damage system
+test('Player takes damage correctly', () => {
+    const player = new Player(100); // 100 HP
+    player.takeDamage(30);
+    expect(player.health).toBe(70);
+    
+    player.takeDamage(80);
+    expect(player.health).toBe(0);
+    expect(player.isDead()).toBe(true);
+});
+
+// Test collision detection
+test('Collision detection works', () => {
+    const player = { x: 10, y: 10, width: 20, height: 20 };
+    const enemy = { x: 15, y: 15, width: 20, height: 20 };
+    
+    expect(checkCollision(player, enemy)).toBe(true);
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">4</div>
+                    <div class="step-content">
+                        <h3>Performance Testing</h3>
+                        <ul>
+                            <li>Test frame rate (target: 60 FPS)</li>
+                            <li>Memory usage monitoring</li>
+                            <li>Load time optimization</li>
+                            <li>Network latency testing (multiplayer)</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>💡 Tips:</strong> Gunakan profiler untuk menemukan bottleneck dalam game loop.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">5</div>
+                    <div class="step-content">
+                        <h3>Edge Cases & Stress Testing</h3>
+                        <ul>
+                            <li>Test dengan jumlah enemy maksimal</li>
+                            <li>Test boundary conditions (min/max values)</li>
+                            <li>Test rapid input sequences</li>
+                            <li>Test save/load dengan data corrupt</li>
+                            <li>Test network disconnection scenarios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Practices -->
+        <section class="guide-section">
+            <h2>✨ Best Practices White Box Testing</h2>
+            
+            <div class="best-practices-grid">
+                <div class="practice-card">
+                    <div class="practice-icon">📝</div>
+                    <h3>Dokumentasi</h3>
+                    <p>Dokumentasikan setiap test case dengan jelas. Jelaskan tujuan, input, expected output, dan coverage yang dicapai.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="practice-icon">🔄</div>
+                    <h3>Continuous Testing</h3>
+                    <p>Integrasikan testing dalam CI/CD pipeline. Jalankan test otomatis setiap kali ada commit baru.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="practice-icon">🎯</div>
+                    <h3>Focus on Critical Path</h3>
+                    <p>Prioritaskan testing pada fungsi-fungsi kritis yang berdampak besar pada aplikasi.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="practice-icon">📊</div>
+                    <h3>Monitor Coverage</h3>
+                    <p>Target minimal 80% code coverage. Tapi ingat, 100% coverage tidak menjamin bug-free.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="practice-icon">🔒</div>
+                    <h3>Security First</h3>
+                    <p>Selalu test security vulnerabilities seperti XSS, SQL injection, dan authentication bypass.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="practice-icon">⚡</div>
+                    <h3>Performance Testing</h3>
+                    <p>Test tidak hanya fungsionalitas, tapi juga performance dan resource usage.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools & Resources -->
+        <section class="guide-section">
+            <h2>🛠️ Tools & Resources</h2>
+            
+            <div class="tools-section">
+                <div class="tool-category">
+                    <h3>Testing Frameworks</h3>
+                    <ul class="tool-list">
+                        <li><strong>Jest</strong> - JavaScript testing framework</li>
+                        <li><strong>Mocha</strong> - Flexible testing framework</li>
+                        <li><strong>Jasmine</strong> - Behavior-driven testing</li>
+                        <li><strong>Pytest</strong> - Python testing tool</li>
+                        <li><strong>JUnit</strong> - Java testing framework</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-category">
+                    <h3>Coverage Tools</h3>
+                    <ul class="tool-list">
+                        <li><strong>Istanbul/nyc</strong> - JavaScript code coverage</li>
+                        <li><strong>Coverage.py</strong> - Python coverage tool</li>
+                        <li><strong>JaCoCo</strong> - Java code coverage</li>
+                        <li><strong>SimpleCov</strong> - Ruby coverage tool</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-category">
+                    <h3>Static Analysis</h3>
+                    <ul class="tool-list">
+                        <li><strong>ESLint</strong> - JavaScript linter</li>
+                        <li><strong>SonarQube</strong> - Code quality platform</li>
+                        <li><strong>Pylint</strong> - Python code analyzer</li>
+                        <li><strong>RuboCop</strong> - Ruby static analyzer</li>
+                    </ul>
+                </div>
+                
+                <div class="tool-category">
+                    <h3>Game Testing</h3>
+                    <ul class="tool-list">
+                        <li><strong>Unity Test Framework</strong> - Unity testing</li>
+                        <li><strong>Unreal Automation</strong> - Unreal Engine testing</li>
+                        <li><strong>GameBench</strong> - Mobile game performance</li>
+                        <li><strong>TestFlight</strong> - iOS game testing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="guide-section cta-section">
+            <div class="cta-box">
+                <h2>Siap Memulai White Box Testing?</h2>
+                <p>Gunakan WhiteBoxApp untuk menganalisis kode Anda secara otomatis dan mendapatkan laporan lengkap!</p>
+                <a href="index.html" class="cta-button">Mulai Testing Sekarang →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WhiteBoxApp. Platform Testing White Box Professional.</p>
+        </div>
+    </footer>
+</body>
+</html>

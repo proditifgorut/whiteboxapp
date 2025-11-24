@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhiteBoxApp - White Box Testing Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🔍 WhiteBoxApp</h1>
+            <p>Platform Testing White Box untuk Website & Game</p>
+            <div style="margin-top: 15px;">
+                <a href="guide.html" style="color: white; text-decoration: none; background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 8px; display: inline-block; transition: all 0.3s ease;">
+                    📚 Panduan White Box Testing
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="upload-section">
+            <h2>Upload Project untuk Testing</h2>
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" webkitdirectory directory multiple hidden>
+                <div class="upload-content">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Drag & Drop Folder atau Klik untuk Upload</h3>
+                    <p>Upload folder website atau game untuk analisis white box</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="process-section" id="processSection" style="display: none;">
+            <h2>Proses White Box Testing</h2>
+            <div class="process-steps">
+                <div class="step" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Analisis Struktur Kode</h3>
+                        <p>Memeriksa struktur file, dependencies, dan arsitektur</p>
+                        <div class="progress-bar"><div class="progress" style="width: 0%"></div></div>
+                    </div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Path Coverage Analysis</h3>
+                        <p>Menganalisis semua jalur eksekusi dalam kode</p>
+                        <div class="progress-bar"><div class="progress" style="width: 0%"></div></div>
+                    </div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Statement Coverage</h3>
+                        <p>Memeriksa coverage setiap statement dalam kode</p>
+                        <div class="progress-bar"><div class="progress" style="width: 0%"></div></div>
+                    </div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Branch Coverage</h3>
+                        <p>Menganalisis semua percabangan kondisi</p>
+                        <div class="progress-bar"><div class="progress" style="width: 0%"></div></div>
+                    </div>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Security Analysis</h3>
+                        <p>Deteksi vulnerability dan security issues</p>
+                        <div class="progress-bar"><div class="progress" style="width: 0%"></div></div>
+                    </div>
+                </div>
+                <div class="step" data-step="6">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Generate Report</h3>
+                        <p>Membuat laporan hasil testing lengkap</p>
+                        <div class="progress-bar"><div class="progress" style="width: 0%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2>Hasil Testing</h2>
+            
+            <!-- Project Structure Section -->
+            <div class="detailed-results">
+                <h3>📁 Struktur Project</h3>
+                <div id="projectStructure"></div>
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>Code Coverage</h3>
+                    <div class="metric">
+                        <span class="metric-value" id="coverageValue">0%</span>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="coverageFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h3>Files Analyzed</h3>
+                    <div class="metric">
+                        <span class="metric-value" id="filesValue">0</span>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h3>Issues Found</h3>
+                    <div class="metric">
+                        <span class="metric-value" id="issuesValue">0</span>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h3>Security Score</h3>
+                    <div class="metric">
+                        <span class="metric-value" id="securityValue">0/10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cyclomatic Complexity Section -->
+            <div class="detailed-results">
+                <h3>📊 Cyclomatic Complexity</h3>
+                
+                <!-- Penjelasan -->
+                <div class="complexity-explanation">
+                    <h4>Apa itu Cyclomatic Complexity?</h4>
+                    <p>Cyclomatic Complexity adalah metrik perangkat lunak yang digunakan untuk mengukur kompleksitas program. 
+                    Metrik ini dikembangkan oleh Thomas J. McCabe pada tahun 1976 dan menghitung jumlah jalur independen 
+                    melalui kode program.</p>
+                    
+                    <h4>Mengapa Penting?</h4>
+                    <ul>
+                        <li>Mengidentifikasi kode yang kompleks dan sulit dimaintain</li>
+                        <li>Menentukan jumlah minimum test case yang diperlukan</li>
+                        <li>Mengukur risiko dan effort untuk testing</li>
+                        <li>Membantu dalam refactoring decision</li>
+                    </ul>
+                </div>
+
+                <!-- Cara Menghitung -->
+                <div class="complexity-calculation">
+                    <h4>Cara Menghitung Cyclomatic Complexity</h4>
+                    <p>Ada 3 metode untuk menghitung Cyclomatic Complexity:</p>
+                    
+                    <div class="calculation-methods">
+                        <div class="method-card">
+                            <h5>Metode 1: Formula Graph</h5>
+                            <div class="formula-box">
+                                <strong>V(G) = E - N + 2P</strong>
+                            </div>
+                            <p>Dimana:</p>
+                            <ul>
+                                <li><strong>V(G)</strong> = Cyclomatic Complexity</li>
+                                <li><strong>E</strong> = Jumlah edges (garis penghubung)</li>
+                                <li><strong>N</strong> = Jumlah nodes (titik)</li>
+                                <li><strong>P</strong> = Jumlah komponen terhubung (biasanya 1)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="method-card">
+                            <h5>Metode 2: Decision Points</h5>
+                            <div class="formula-box">
+                                <strong>V(G) = D + 1</strong>
+                            </div>
+                            <p>Dimana:</p>
+                            <ul>
+                                <li><strong>D</strong> = Jumlah decision points (if, while, for, case, &&, ||)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="method-card">
+                            <h5>Metode 3: Regions</h5>
+                            <div class="formula-box">
+                                <strong>V(G) = R</strong>
+                            </div>
+                            <p>Dimana:</p>
+                            <ul>
+                                <li><strong>R</strong> = Jumlah region dalam control flow graph</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hasil Perhitungan -->
+                <div class="complexity-results">
+                    <h4>Hasil Perhitungan</h4>
+                    <div class="complexity-metrics">
+                        <div class="complexity-item">
+                            <span class="label">Complexity Score (V(G)):</span>
+                            <span class="value" id="complexityScore">0</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="label">Independent Paths:</span>
+                            <span class="value" id="independentPaths">0</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="label">Decision Points (D):</span>
+                            <span class="value" id="decisionPoints">0</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="label">Risk Level:</span>
+                            <span class="value risk-badge" id="riskLevel">Low</span>
+                        </div>
+                    </div>
+                    
+                    <div class="calculation-detail" id="calculationDetail"></div>
+                </div>
+
+                <!-- Tabel Interpretasi -->
+                <div class="complexity-table-section">
+                    <h4>Tabel Interpretasi Cyclomatic Complexity</h4>
+                    <div class="table-container">
+                        <table class="interpretation-table">
+                            <thead>
+                                <tr>
+                                    <th>Complexity Score</th>
+                                    <th>Risk Level</th>
+                                    <th>Interpretasi</th>
+                                    <th>Rekomendasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="low-risk">
+                                    <td>1 - 10</td>
+                                    <td><span class="risk-badge low">Low</span></td>
+                                    <td>Program sederhana, risiko rendah</td>
+                                    <td>Tidak perlu tindakan khusus</td>
+                                </tr>
+                                <tr class="medium-risk">
+                                    <td>11 - 20</td>
+                                    <td><span class="risk-badge medium">Medium</span></td>
+                                    <td>Program cukup kompleks, risiko sedang</td>
+                                    <td>Perlu monitoring dan review</td>
+                                </tr>
+                                <tr class="high-risk">
+                                    <td>21 - 50</td>
+                                    <td><span class="risk-badge high">High</span></td>
+                                    <td>Program kompleks, risiko tinggi</td>
+                                    <td>Perlu refactoring segera</td>
+                                </tr>
+                                <tr class="critical-risk">
+                                    <td>> 50</td>
+                                    <td><span class="risk-badge critical">Critical</span></td>
+                                    <td>Program sangat kompleks, tidak maintainable</td>
+                                    <td>Wajib refactoring sebelum deployment</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Grafik Complexity -->
+                <div class="complexity-graph-section">
+                    <h4>Grafik Cyclomatic Complexity</h4>
+                    <div class="complexity-chart" id="complexityChart"></div>
+                    <div class="complexity-bar-chart" id="complexityBarChart"></div>
+                </div>
+
+                <!-- Tabel Detail per File -->
+                <div class="complexity-table-section">
+                    <h4>Tabel Detail Complexity per File</h4>
+                    <div class="table-container">
+                        <table class="complexity-detail-table" id="complexityDetailTable">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>File Name</th>
+                                    <th>Lines of Code</th>
+                                    <th>Decision Points</th>
+                                    <th>Complexity</th>
+                                    <th>Risk</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complexityTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabel Detail Complexity per Modul -->
+                <div class="complexity-table-section">
+                    <h4>Tabel Detail Complexity per Modul</h4>
+                    <p style="color: #666; margin-bottom: 20px;">Analisis detail complexity untuk setiap modul/fungsi dengan semua path testing</p>
+                    <div id="moduleComplexityTables"></div>
+                </div>
+            </div>
+
+            <!-- Basis Path Testing Section -->
+            <div class="detailed-results">
+                <h3>🔀 Basis Path Testing (Jalur Independen)</h3>
+                <div id="basisPathResults"></div>
+            </div>
+
+            <!-- Statement Coverage Section -->
+            <div class="detailed-results">
+                <h3>📝 Statement Coverage</h3>
+                <div class="coverage-details">
+                    <div class="coverage-row">
+                        <span>Total Statements:</span>
+                        <span id="totalStatements">0</span>
+                    </div>
+                    <div class="coverage-row">
+                        <span>Covered Statements:</span>
+                        <span id="coveredStatements">0</span>
+                    </div>
+                    <div class="coverage-row">
+                        <span>Uncovered Statements:</span>
+                        <span id="uncoveredStatements">0</span>
+                    </div>
+                    <div class="coverage-row highlight">
+                        <span>Statement Coverage:</span>
+                        <span id="statementCoverage">0%</span>
+                    </div>
+                </div>
+                <div class="coverage-bar-large">
+                    <div class="coverage-fill" id="statementCoverageFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Branch Coverage Section -->
+            <div class="detailed-results">
+                <h3>🌿 Branch Coverage</h3>
+                <div class="coverage-details">
+                    <div class="coverage-row">
+                        <span>Total Branches:</span>
+                        <span id="totalBranches">0</span>
+                    </div>
+                    <div class="coverage-row">
+                        <span>Covered Branches:</span>
+                        <span id="coveredBranches">0</span>
+                    </div>
+                    <div class="coverage-row">
+                        <span>Uncovered Branches:</span>
+                        <span id="uncoveredBranches">0</span>
+                    </div>
+                    <div class="coverage-row highlight">
+                        <span>Branch Coverage:</span>
+                        <span id="branchCoverage">0%</span>
+                    </div>
+                </div>
+                <div class="coverage-bar-large">
+                    <div class="coverage-fill" id="branchCoverageFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Test Cases Table Section -->
+            <div class="detailed-results">
+                <h3>�  Tabel Test Case</h3>
+                <div id="testCasesTable"></div>
+            </div>
+
+            <!-- Control Flow Graph Section -->
+            <div class="detailed-results">
+                <h3>🔄 Control Flow Graph (CFG)</h3>
+                <div id="controlFlowGraph"></div>
+            </div>
+
+            <!-- Summary Section -->
+            <div class="detailed-results summary-section">
+                <h3>📋 Rangkuman White-Box Testing</h3>
+                <div id="summaryContent"></div>
+            </div>
+
+            <div class="detailed-results">
+                <h3>Detail Analisis</h3>
+                <div id="detailedResults"></div>
+            </div>
+
+            <button class="btn-download" id="downloadReport">Download Laporan (Format Skripsi/PKM)</button>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WhiteBoxApp. Platform Testing White Box Professional.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="report-generator.js"></script>
+</body>
+</html>
